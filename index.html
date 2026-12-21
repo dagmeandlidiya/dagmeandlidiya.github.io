@@ -16,7 +16,7 @@
 <meta name="description" content="You are invited to the wedding of Dagme &amp; Lidiya · Saturday, January 16, 2027 · Weji Summit Full Gospel Church">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23cfe9e2'/%3E%3Ctext x='50' y='66' font-size='46' text-anchor='middle' fill='%233f8d7d' font-family='serif'%3ED%26L%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&family=Great+Vibes&family=Oswald:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&family=Great+Vibes&family=Oswald:wght@500&family=Noto+Serif+Ethiopic:wght@400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--paper:#f7fcfa;--ink:#24332f;--teal:#3f8d7d;--mint:#cfe9e2;--line:#8cc3b6;--muted:#55706a}
 *{box-sizing:border-box;min-width:0}
@@ -121,6 +121,24 @@ main{max-width:560px;margin:0 auto;box-shadow:0 0 50px rgba(40,110,95,.16)}
 </section>
 
 <style>
+#verse{padding:72px 30px;text-align:center}
+#verse .spray{margin-top:0}
+.am-v{font:400 21px/1.75 "Noto Serif Ethiopic",serif;color:var(--ink);max-width:32ch;margin:8px auto 0}
+.ref{font:italic 17px "Cormorant Garamond",serif;color:var(--teal);margin-top:10px}
+.en-v{font:italic 25px/1.4 "Cormorant Garamond",serif;max-width:28ch;margin:26px auto 0}
+.en-v::before{content:"\201C"}.en-v::after{content:"\201D"}
+.vdiv{width:48px;height:1px;background:var(--line);margin:24px auto 0}
+</style>
+<section class="wash" id="verse">
+  <svg class="spray reveal" viewBox="0 0 240 80" aria-hidden="true"><use href="#spray"/></svg>
+  <p class="am-v reveal" lang="am">እንዲህም ከሆነ፥ እምነት ተስፋ ፍቅር እነዚህ ሦስቱ ጸንተው ይኖራሉ፤ ከእነዚህም የሚበልጠው ፍቅር ነው።</p>
+  <p class="ref reveal" lang="am">1 ቆሮንቶስ 13:13</p>
+  <div class="vdiv reveal"></div>
+  <p class="en-v reveal">And now these three remain: faith, hope and love. But the greatest of these is love.</p>
+  <p class="ref reveal">1 Corinthians 13:13 (NIV)</p>
+</section>
+
+<style>
 #count{background:var(--mint);padding:64px 24px;text-align:center}
 #count h2{font:400 38px "Cormorant Garamond",serif}
 .clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:400px;margin:24px auto 0}
@@ -156,6 +174,46 @@ main{max-width:560px;margin:0 auto;box-shadow:0 0 50px rgba(40,110,95,.16)}
   <div class="btns reveal">
     <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Weji+Summit+Full+Gospel+Church" target="_blank" rel="noopener">Open in Google Maps</a>
     <a class="btn ghost" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Dagme+%26+Lidiya%27s+Wedding&amp;dates=20270116T113000Z/20270116T153000Z&amp;location=Weji+Summit+Full+Gospel+Church&amp;details=Join+us+to+celebrate+the+wedding+of+Dagme+%26+Lidiya." target="_blank" rel="noopener">Add to calendar</a>
+  </div>
+</section>
+
+<style>
+#wishes{background:var(--mint);padding:72px 24px;text-align:center}
+#wishes h2{font:400 40px "Cormorant Garamond",serif;margin-top:4px}
+#wishes .lead{margin-top:10px}
+form.wf{max-width:420px;margin:28px auto 0;text-align:start;display:grid;gap:14px}
+.wf label{display:grid;gap:6px;font:400 14px "Jost",sans-serif;color:var(--muted)}
+.wf input,.wf textarea{font:300 16px "Jost",sans-serif;color:var(--ink);background:rgba(255,255,255,.85);border:1px solid #b5d9cf;border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+.wf textarea{min-height:130px;resize:vertical;line-height:1.5}
+.wf input:focus,.wf textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.wf .opt{font-size:13px;color:#7c938d}
+.wf button{justify-self:center;margin-top:6px;border:0;cursor:pointer}
+.wf button[disabled]{opacity:.6;cursor:wait}
+.note{min-height:24px;text-align:center;font:400 15px "Jost",sans-serif;color:var(--muted)}
+.note.ok{color:var(--teal)}.note.err{color:#a0463c}
+.thanks{display:none;max-width:420px;margin:28px auto 0;padding:26px 20px;background:rgba(255,255,255,.8);border:1px solid #b5d9cf;border-radius:18px}
+.thanks p{font:italic 22px/1.4 "Cormorant Garamond",serif}
+.thanks .sig{font-family:"Great Vibes",cursive;font-size:38px;color:var(--teal);margin-top:6px}
+.thanks button{margin-top:10px;background:none;border:0;color:var(--muted);text-decoration:underline;font:300 14px "Jost",sans-serif;min-height:44px;cursor:pointer}
+.hp{position:absolute;left:-9999px}
+</style>
+<section id="wishes">
+  <svg class="spray reveal" viewBox="0 0 240 80" aria-hidden="true"><use href="#spray"/></svg>
+  <p class="kicker reveal">Leave us a note</p>
+  <h2 class="reveal">Your wishes for us</h2>
+  <p class="lead reveal">Write a blessing, a prayer or a few kind words. Only Dagme and Lidiya will read it.</p>
+  <form class="wf reveal" id="wf" novalidate>
+    <label>Your name <input id="w-name" name="name" autocomplete="name" maxlength="80" required placeholder="e.g. Hanna & family"></label>
+    <label>Phone number <span class="opt">Optional, so we can thank you</span><input id="w-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+251 …"></label>
+    <label>Your message <textarea id="w-msg" name="message" maxlength="1500" required placeholder="Write your wishes here…"></textarea></label>
+    <input class="hp" id="w-web" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="note" id="w-note" role="status"></p>
+    <button class="btn" id="w-send" type="submit">Send our wishes</button>
+  </form>
+  <div class="thanks" id="w-thanks" role="status">
+    <p>Thank you! Your message has been sent to the couple.</p>
+    <p class="sig">Dagme &amp; Lidiya</p>
+    <button type="button" id="w-again">Write another message</button>
   </div>
 </section>
 
@@ -214,6 +272,29 @@ main{max-width:560px;margin:0 auto;box-shadow:0 0 50px rgba(40,110,95,.16)}
     ids.forEach((el,i)=>el.textContent=i?String(v[i]).padStart(2,'0'):v[i]);
   };
   tick();setInterval(tick,1000);
+
+  // Guest messages (private: stored for the couple only)
+  const SB='https://ykhbiwyasbhidgqgqqsb.supabase.co', KEY='sb_publishable__Vn01Yd6H0ZTlgE5w8cXPw_ODUbmMMR';
+  const f=document.getElementById('wf'), note=document.getElementById('w-note'), send=document.getElementById('w-send'), thanks=document.getElementById('w-thanks');
+  const say=(t,c)=>{note.textContent=t;note.className='note '+(c||'')};
+  try{const d=JSON.parse(localStorage.getItem('dl-wish')||'{}');for(const k of['name','phone','msg'])if(d[k])document.getElementById('w-'+k).value=d[k]}catch(e){}
+  f.addEventListener('input',()=>{try{localStorage.setItem('dl-wish',JSON.stringify({name:f.name.value,phone:f.phone.value,msg:f.message.value}))}catch(e){}});
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const name=f.name.value.trim(), phone=f.phone.value.trim(), message=f.message.value.trim();
+    if(f.website.value)return;
+    if(!name){say('Please write your name.','err');f.name.focus();return}
+    if(message.length<2){say('Please write your message.','err');f.message.focus();return}
+    send.disabled=true;say('Sending…');
+    try{
+      const r=await fetch(SB+'/rest/v1/guest_messages',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({name,phone:phone||null,message})});
+      if(!r.ok)throw new Error(r.status);
+      f.reset();try{localStorage.removeItem('dl-wish')}catch(e){}
+      say('');f.style.display='none';thanks.style.display='block';
+    }catch(err){say('Sorry, the message could not be sent. Please check your connection and try again.','err')}
+    finally{send.disabled=false}
+  });
+  document.getElementById('w-again').addEventListener('click',()=>{thanks.style.display='none';f.style.display='grid';f.name.focus()});
 }
 </script>
 </body>

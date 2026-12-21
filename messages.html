@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wishes for Dagme &amp; Lidiya</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&family=Great+Vibes&family=Oswald:wght@500&family=Noto+Serif+Ethiopic:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#f7fcfa;--ink:#24332f;--teal:#3f8d7d;--mint:#cfe9e2;--line:#8cc3b6;--muted:#55706a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:#d6ece5;color:var(--ink);font:16px/1.6 "Jost",system-ui,sans-serif;font-weight:300;overflow-x:clip}
+h1,h2{font-weight:400;margin:0;line-height:1.05}
+p{margin:0}
+a{color:inherit}
+.wash{background:radial-gradient(ellipse 60% 40% at 18% 12%,#cdeae2cc 0,transparent 70%),radial-gradient(ellipse 50% 35% at 88% 48%,#d9efeacc 0,transparent 70%),radial-gradient(ellipse 60% 40% at 25% 88%,#c9e7deaa 0,transparent 70%),radial-gradient(ellipse 30% 20% at 70% 20%,#e3f4f0 0,transparent 70%),var(--paper)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:720px;margin:0 auto;padding:48px 20px 64px}
+header{text-align:center}
+.mono2{font-family:"Great Vibes",cursive;font-size:56px;color:var(--teal);line-height:1}
+h1{font:400 36px "Cormorant Garamond",serif;margin-top:6px}
+.sub{color:var(--muted);margin-top:6px}
+#gate{max-width:360px;margin:30px auto 0;display:grid;gap:12px}
+#gate input{font:300 16px "Jost",sans-serif;border:1px solid #b5d9cf;border-radius:12px;padding:12px 14px;min-height:48px;background:#fff}
+#gate input:focus{outline:2px solid var(--teal)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--teal);color:#fff;border:0;cursor:pointer;font:400 15px "Jost",sans-serif}
+.btn.ghost{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+.note{text-align:center;min-height:22px;color:var(--muted)}.note.err{color:#a0463c}
+.bar{display:none;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin:30px 0 16px}
+.count{font:400 22px "Cormorant Garamond",serif}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+#q{font:300 16px "Jost",sans-serif;border:1px solid #b5d9cf;border-radius:999px;padding:10px 16px;min-height:44px;background:#fff;width:200px}
+.list{display:grid;gap:14px}
+.m{background:rgba(255,255,255,.88);border:1px solid #c6e3da;border-radius:18px;padding:18px 20px}
+.m .top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between}
+.m .who{font:500 20px "Cormorant Garamond",serif;color:var(--ink)}
+.m .when{font-size:13px;color:#7c938d}
+.m .ph{font-size:14px;color:var(--teal);margin-top:2px}
+.m .ph a{color:inherit}
+.m .txt{margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+.empty{text-align:center;color:var(--muted);padding:30px}
+</style>
+<div class="wrap wash" style="min-height:100vh">
+<header>
+  <p class="mono2">D&amp;L</p>
+  <h1>Wishes from our guests</h1>
+  <p class="sub">Private page for Dagme &amp; Lidiya</p>
+</header>
+<form id="gate">
+  <input id="pass" type="password" autocomplete="current-password" placeholder="Passcode" aria-label="Passcode">
+  <button class="btn" type="submit">Open messages</button>
+  <p class="note" id="note" role="status"></p>
+</form>
+<div class="bar" id="bar">
+  <p class="count" id="count"></p>
+  <div class="tools"><input id="q" type="search" placeholder="Search names or words" aria-label="Search messages"><button class="btn ghost" id="refresh" type="button">Refresh</button></div>
+</div>
+<div class="list" id="list"></div>
+</div>
+<script>
+{
+  const SB='https://ykhbiwyasbhidgqgqqsb.supabase.co', KEY='sb_publishable__Vn01Yd6H0ZTlgE5w8cXPw_ODUbmMMR';
+  const $=i=>document.getElementById(i);
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let rows=[], code='';
+  try{code=sessionStorage.getItem('dl-pass')||''}catch(e){}
+  const draw=()=>{
+    const q=$('q').value.trim().toLowerCase();
+    const shown=rows.filter(r=>!q||(r.name+' '+r.message+' '+(r.phone||'')).toLowerCase().includes(q));
+    $('count').textContent=rows.length+(rows.length===1?' message':' messages');
+    $('list').innerHTML=shown.length?shown.map(r=>{
+      const d=new Date(r.created_at).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'});
+      const ph=r.phone?`<p class="ph"><a href="tel:${esc(r.phone.replace(/[^+\d]/g,''))}">${esc(r.phone)}</a></p>`:'';
+      return `<article class="m"><div class="top"><p class="who">${esc(r.name)}</p><p class="when">${esc(d)}</p></div>${ph}<p class="txt">${esc(r.message)}</p></article>`;
+    }).join(''):`<p class="empty">${rows.length?'No messages match your search.':'No messages yet. They will appear here as guests write.'}</p>`;
+  };
+  const load=async()=>{
+    $('note').className='note';$('note').textContent='Loading…';
+    try{
+      const r=await fetch(SB+'/rest/v1/rpc/read_guest_messages',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({passcode:code})});
+      if(!r.ok)throw new Error(r.status);
+      rows=await r.json();
+      try{sessionStorage.setItem('dl-pass',code)}catch(e){}
+      $('gate').style.display='none';$('bar').style.display='flex';$('note').textContent='';draw();
+    }catch(e){
+      $('note').className='note err';$('note').textContent='That passcode did not work. Please try again.';
+      try{sessionStorage.removeItem('dl-pass')}catch(e){}
+    }
+  };
+  $('gate').addEventListener('submit',e=>{e.preventDefault();code=$('pass').value.trim();if(code)load()});
+  $('refresh').addEventListener('click',load);
+  $('q').addEventListener('input',draw);
+  if(code)load();
+}
+</script>
+</body>
+</html>
