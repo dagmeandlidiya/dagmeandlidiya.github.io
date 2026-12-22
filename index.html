@@ -75,6 +75,20 @@ a{color:inherit}
   <div class="hint">You're invited<b>Tap to open</b></div>
 </div>
 
+<audio id="song" src="song.m4a" loop preload="auto" playsinline></audio>
+<style>
+#music{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:20;width:52px;height:52px;border-radius:50%;border:1px solid #b5d9cf;background:rgba(247,252,250,.92);color:var(--teal);display:none;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(40,110,95,.22);backdrop-filter:blur(4px)}
+#music.show{display:grid}
+#music svg{width:24px;height:24px}
+#music.on svg{animation:spin 6s linear infinite}
+#music:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+#music .off{display:none}#music:not(.on) .off{display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<button id="music" type="button" aria-label="Pause music" title="Music">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="off" d="M3 3l18 18"/></svg>
+</button>
+
 <div id="petals" aria-hidden="true"></div>
 <style>
 #petals{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
@@ -313,6 +327,20 @@ main .card::before{-webkit-mask:linear-gradient(180deg,transparent 0,#000 14%,#0
     finally{send.disabled=false}
   });
   document.getElementById('w-again').addEventListener('click',()=>{thanks.style.display='none';f.style.display='grid';f.name.focus()});
+
+  // Wedding song: starts when the card is opened (browsers only allow sound after a tap)
+  const song=document.getElementById('song'), mb=document.getElementById('music');
+  let fadeT;
+  const setBtn=()=>{const on=!song.paused;mb.classList.toggle('on',on);mb.setAttribute('aria-label',on?'Pause music':'Play music')};
+  const play=()=>{
+    clearInterval(fadeT);song.volume=0;
+    const p=song.play();
+    if(p&&p.then)p.then(()=>{fadeT=setInterval(()=>{song.volume=Math.min(1,song.volume+.05);if(song.volume>=1)clearInterval(fadeT)},120)}).catch(()=>{}).finally(setBtn);
+  };
+  cover.addEventListener('click',()=>{mb.classList.add('show');if(song.paused&&song.currentTime===0)play()});
+  cover.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){mb.classList.add('show');if(song.paused&&song.currentTime===0)play()}});
+  mb.addEventListener('click',()=>{if(song.paused)play();else{song.pause();setBtn()}});
+  song.addEventListener('play',setBtn);song.addEventListener('pause',setBtn);
 }
 </script>
 </body>
