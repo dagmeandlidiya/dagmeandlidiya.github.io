@@ -231,6 +231,24 @@ form.wf{max-width:420px;margin:28px auto 0;text-align:start;display:grid;gap:14p
   <p class="sig reveal">Dagme &amp; Lidiya</p>
   <button class="replay" id="replay" type="button">Close the card</button>
 </section>
+<style>
+/* Seamless page: one continuous background, sections fade into each other */
+main{overflow-x:clip;background:
+ radial-gradient(ellipse 90% 18% at 15% 6%,#cdeae2 0,transparent 70%),
+ radial-gradient(ellipse 80% 14% at 90% 24%,#d9efea 0,transparent 70%),
+ radial-gradient(ellipse 90% 16% at 10% 46%,#d4ece5 0,transparent 70%),
+ radial-gradient(ellipse 85% 14% at 92% 66%,#d2ebe4 0,transparent 70%),
+ radial-gradient(ellipse 95% 16% at 20% 88%,#cfe9e2 0,transparent 70%),
+ linear-gradient(180deg,#f5fbf9 0%,#eaf6f2 22%,#f3faf8 40%,#e6f4ef 60%,#f2faf7 78%,#e4f2ed 100%)}
+main section,main .wash{background:transparent}
+main .card{overflow:visible}
+main .card .tl,main .card .br{z-index:1}
+main section>*{z-index:2}
+#count,#wishes,#close{background:radial-gradient(ellipse 120% 62% at 50% 50%,rgba(190,226,216,.5) 0,rgba(190,226,216,.22) 55%,rgba(190,226,216,0) 88%)}
+#verse{background:radial-gradient(ellipse 110% 60% at 50% 50%,rgba(255,255,255,.55) 0,rgba(255,255,255,0) 85%)}
+main .card::before{-webkit-mask:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
+#close{padding-bottom:64px}
+</style>
 </main>
 
 <script>
