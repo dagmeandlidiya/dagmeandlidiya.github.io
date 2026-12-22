@@ -204,7 +204,6 @@ form.wf{max-width:420px;margin:28px auto 0;text-align:start;display:grid;gap:14p
   <p class="lead reveal">Write a blessing, a prayer or a few kind words. Only Dagme and Lidiya will read it.</p>
   <form class="wf reveal" id="wf" novalidate>
     <label>Your name <input id="w-name" name="name" autocomplete="name" maxlength="80" required placeholder="e.g. Hanna & family"></label>
-    <label>Phone number <span class="opt">Optional, so we can thank you</span><input id="w-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+251 …"></label>
     <label>Your message <textarea id="w-msg" name="message" maxlength="1500" required placeholder="Write your wishes here…"></textarea></label>
     <input class="hp" id="w-web" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="note" id="w-note" role="status"></p>
@@ -277,17 +276,17 @@ form.wf{max-width:420px;margin:28px auto 0;text-align:start;display:grid;gap:14p
   const SB='https://ykhbiwyasbhidgqgqqsb.supabase.co', KEY='sb_publishable__Vn01Yd6H0ZTlgE5w8cXPw_ODUbmMMR';
   const f=document.getElementById('wf'), note=document.getElementById('w-note'), send=document.getElementById('w-send'), thanks=document.getElementById('w-thanks');
   const say=(t,c)=>{note.textContent=t;note.className='note '+(c||'')};
-  try{const d=JSON.parse(localStorage.getItem('dl-wish')||'{}');for(const k of['name','phone','msg'])if(d[k])document.getElementById('w-'+k).value=d[k]}catch(e){}
-  f.addEventListener('input',()=>{try{localStorage.setItem('dl-wish',JSON.stringify({name:f.name.value,phone:f.phone.value,msg:f.message.value}))}catch(e){}});
+  try{const d=JSON.parse(localStorage.getItem('dl-wish')||'{}');for(const k of['name','msg'])if(d[k])document.getElementById('w-'+k).value=d[k]}catch(e){}
+  f.addEventListener('input',()=>{try{localStorage.setItem('dl-wish',JSON.stringify({name:f.name.value,msg:f.message.value}))}catch(e){}});
   f.addEventListener('submit',async e=>{
     e.preventDefault();
-    const name=f.name.value.trim(), phone=f.phone.value.trim(), message=f.message.value.trim();
+    const name=f.name.value.trim(), message=f.message.value.trim();
     if(f.website.value)return;
     if(!name){say('Please write your name.','err');f.name.focus();return}
     if(message.length<2){say('Please write your message.','err');f.message.focus();return}
     send.disabled=true;say('Sending…');
     try{
-      const r=await fetch(SB+'/rest/v1/guest_messages',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({name,phone:phone||null,message})});
+      const r=await fetch(SB+'/rest/v1/guest_messages',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({name,message})});
       if(!r.ok)throw new Error(r.status);
       f.reset();try{localStorage.removeItem('dl-wish')}catch(e){}
       say('');f.style.display='none';thanks.style.display='block';
